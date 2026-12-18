@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kehinde Moses Olorunda, Software Engineer. React, TypeScript and REST APIs. Find my professional profiles or save my contact card.">
+  <title>Kehinde Moses Olorunda · Software Engineer</title>
+  <script>
+    // Apply the preference before first paint, including when opened as a local file.
+    const themeKey = 'kehinde-profile-theme';
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try {
+      const saved = localStorage.getItem(themeKey);
+      if (saved === 'light' || saved === 'dark') preference = saved;
+    } catch {
+      // Storage can be disabled by the browser. The toggle still works in memory.
+    }
+    function applyTheme() {
+      document.documentElement.dataset.theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
+    }
+    applyTheme();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #edf2ed;
+      --glow: #fdfbf3;
+      --dot: #1a513a13;
+      --card: #fff;
+      --ink: #152e29;
+      --muted: #546862;
+      --line: #dde5e1;
+      --chip: #f2f6f4;
+      --hover: #edf5f1;
+      --accent: #12634f;
+      --accent-hover: #0b513f;
+      --on-accent: white;
+      --focus: #1466b3;
+      --linkedin: #0967b8;
+      --react: #087fa0;
+      --ts: #2877c5;
+      --shadow: 0 24px 65px -22px #1f443833, 0 5px 15px -8px #213e3526;
+
+      /* Landscape palette, from sky to foreground. */
+      --sky: #f4b486;
+      --horizon: #ffe6af;
+      --cloud: #fff3ca;
+      --sun: #fffbd4;
+      --far: #dc9972;
+      --ridge: #b07e64;
+      --mountain: #69847a;
+      --hill: #37675f;
+      --wood: #1e5048;
+      --pine: #0d3731;
+      --lake: #8fb4a1;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #091613;
+      --glow: #18332f;
+      --dot: #c7fce513;
+      --card: #132521;
+      --ink: #f2faf6;
+      --muted: #afc4bb;
+      --line: #354b45;
+      --chip: #203732;
+      --hover: #243f37;
+      --accent: #88e1bc;
+      --accent-hover: #a0eece;
+      --on-accent: #0a3026;
+      --focus: #ffda88;
+      --linkedin: #75baff;
+      --react: #58d8fa;
+      --ts: #347dc6;
+      --shadow: 0 24px 65px -15px #0007, 0 0 0 1px #ffffff12;
+      --sky: #102344;
+      --horizon: #7799ae;
+      --cloud: #83a6bb;
+      --sun: #fff8da;
+      --far: #526c89;
+      --ridge: #395375;
+      --mountain: #264964;
+      --hill: #153e4d;
+      --wood: #0d3139;
+      --pine: #071f23;
+      --lake: #47788a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1rem, 4vw, 2rem) 1rem;
+      font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle, var(--dot) 0.85px, transparent 1px) 0 0 / 20px 20px,
+                  radial-gradient(ellipse at 50% 38%, var(--glow), transparent 73%), var(--page);
+    }
+    main { width: min(100%, 32rem); min-width: 0; }
+    .card {
+      text-align: center;
+      border-radius: 1.65rem;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .cover { position: relative; }
+    .landscape { width: 100%; height: clamp(8rem, 34vw, 11rem); display: block; }
+    .night, [data-theme="dark"] .day { display: none; }
+    [data-theme="dark"] .night { display: inline; }
+    .details { padding: 0 clamp(1.1rem, 6vw, 2.25rem) clamp(1.4rem, 6vw, 2.25rem); }
+    .monogram {
+      display: grid;
+      place-items: center;
+      position: relative;
+      width: clamp(5.6rem, 21vw, 6.6rem);
+      aspect-ratio: 1;
+      margin: max(-3.3rem, -10.5vw) auto 1rem;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #276757, #0b392f);
+      color: #fff9e9;
+      box-shadow: 0 3px 9px #0b322515;
+    }
+    .monogram svg { width: 67%; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.375rem, 6.4vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    .role {
+      margin: .35rem 0 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 450;
+      letter-spacing: -.01em;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem;
+      list-style: none;
+      margin: 1.35rem 0 1.75rem;
+      padding: 0;
+    }
+    .skills li {
+      display: inline-flex;
+      align-items: center;
+      gap: .42rem;
+      padding: .46rem .83rem;
+      border-radius: 2rem;
+      background: var(--chip);
+      font-size: .88rem;
+      font-weight: 550;
+    }
+    .skills svg { width: 1.15rem; height: 1.15rem; }
+    .skills .react { width: 1.3rem; height: 1.3rem; }
+    .actions {
+      border-top: 1px solid var(--line);
+      padding-top: 1.5rem;
+    }
+    button, a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .62rem;
+      border-radius: .85rem;
+      border: 1px solid var(--line);
+      padding: .75rem;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      transition: transform .16s, border-color .16s;
+    }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .theme {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border: 1px solid #ffffff70;
+      border-radius: 50%;
+      color: #173e35;
+      background: #fffbef;
+      box-shadow: 0 2px 8px #14281e14;
+    }
+    .save {
+      width: 100%;
+      min-height: 3.35rem;
+      border-color: transparent;
+      color: var(--on-accent);
+      background: var(--accent);
+    }
+    .save .check, .save.sent .download { display: none; }
+    .save.sent .check { display: block; }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .8rem;
+      margin-top: .8rem;
+    }
+    nav a { font-size: .96rem; }
+    .arrow { color: var(--muted); margin-left: .1rem; }
+    @media (hover: hover) {
+      a:hover { background: var(--hover); border-color: var(--muted); }
+      .theme:hover { background: white; transform: rotate(-12deg); }
+      .save:hover { background: var(--accent-hover); }
+    }
+    button:active, a:active { transform: scale(.97); }
+    @media (max-width: 28rem) {
+      .card { border-radius: 1.3rem; }
+      .monogram { margin-top: -2.8rem; }
+      .theme { top: .75rem; right: .75rem; }
+      .skills { gap: .35rem; margin: 1.15rem 0 1.4rem; }
+      .skills li { padding: .44rem .55rem; font-size: .8rem; gap: .32rem; }
+      .actions { padding-top: 1.2rem; }
+      nav, nav a { gap: .45rem; }
+      nav a { padding-inline: .35rem; }
+    }
+    @media (max-width: 23.25rem) {
+      .details { padding-inline: 1rem; }
+      .skills li { padding-inline: .36rem; font-size: .75rem; gap: .2rem; }
+      .skills svg, .skills .react { width: 1rem; }
+      .arrow { display: none; }
+    }
+    @media (max-width: 19rem) {
+      nav { grid-template-columns: 1fr; }
+      h1 { overflow-wrap: anywhere; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button, a { transition: none; }
+      button:hover, button:active, a:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card" aria-labelledby="name">
+      <div class="cover">
+        <!-- The same landscape is recolored at night. Both treelines reuse one pine. -->
+        <svg class="landscape" viewBox="0 0 512 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="var(--sky)"/>
+              <stop offset=".63" stop-color="var(--horizon)"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop stop-color="var(--sun)" stop-opacity=".7"/>
+              <stop offset="1" stop-color="var(--sun)" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="water" x2="0" y2="1">
+              <stop stop-color="var(--horizon)"/>
+              <stop offset="1" stop-color="var(--lake)"/>
+            </linearGradient>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/>
+            </filter>
+            <!-- Origin at the trunk base. -->
+            <path id="fir" d="M-1 0v-9l-12 3 6-7-5 1 8-10-6 2 6-9-4 1 5-8-4 1 5-8-3 1 4-9-2 1 3-15 3 15-2-1 5 10-3-1 5 8-5-2 6 10-5-2 7 9-7-3 8 11-5-2 7 8L1-9v9Z"/>
+            <g id="grove">
+              <use href="#fir" transform="translate(0 0) scale(.7)"/>
+              <use href="#fir" x="12"/>
+              <use href="#fir" transform="translate(23 0) scale(.63)"/>
+              <use href="#fir" transform="translate(31 0) scale(.84)"/>
+              <use href="#fir" transform="translate(40 0) scale(.62)"/>
+              <use href="#fir" transform="translate(50 0) scale(.8)"/>
+            </g>
+            <path id="bird" d="M-8-2Q-3-3 0 1 3-4 9-4 4-3 0 3-4-1-8-2Z"/>
+          </defs>
+
+          <rect width="512" height="176" fill="url(#sky)"/>
+          <circle cx="339" cy="72" r="93" fill="url(#glow)" opacity=".68"/>
+          <circle cx="339" cy="72" r="27" fill="var(--sun)"/>
+          <g class="night" fill="white">
+            <path d="M72 29h1m44 23h1m25-35h1m41 49h1m20-28h1m50-18h1m-21 59h1m65-50h1m91-8h1m13 28h1m38 9h1M30 48h1m145-5h1m97 14h1m106 19h1m40-40h1"
+                  stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" transform="translate(128 36)"/>
+            <path d="M227 18l1 4 4 1-4 1-1 4-1-4-4-1 4-1zm145 18 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+          <g fill="var(--cloud)" opacity=".55">
+            <path d="M0 46q26-7 50-4 21-10 44 1l53 5-49 2H0zm203 22q19-5 42-4 22-6 39 0l42 4zm158-10q35-3 53-9l98-8v14l-61-1-32 4z"/>
+            <path d="M111 60h65l-19 2h-45zm174-24 54-2 36 2zm24 44 83-2-34 3zm-129 1 59-3 24 3z"/>
+          </g>
+          <g class="day" fill="var(--pine)">
+            <use href="#bird" transform="translate(195 47) rotate(-9)"/>
+            <use href="#bird" transform="translate(216 36) scale(.72)"/>
+            <use href="#bird" transform="translate(225 54) rotate(12) scale(.55)"/>
+          </g>
+
+          <!-- Successively closer ridges around the lake. -->
+          <path fill="var(--far)" d="M0 66 46 55 137 93 171 82 204 91 267 69 284 73 292 72 323 86 352 91 413 67 432 70 512 60V176H0Z"/>
+          <path fill="var(--ridge)" d="M0 48 38 72 100 70 174 89 212 97 274 82 297 90 318 96 336 97 380 86 430 74 512 82V176H0Z"/>
+          <path fill="var(--mountain)" d="M0 54 53 60 78 57 99 67 123 70 160 88 195 93 222 101 243 102 280 110 326 102 357 100 398 86 425 84 467 66 512 64V176H0Z"/>
+          <path fill="var(--hill)" d="M0 57Q43 67 88 88T171 104L225 117 297 118 328 109 364 108 396 101 422 91 445 88 512 67V176H0Z"/>
+          <path fill="url(#water)" d="M0 116H512V176H0Z"/>
+          <path fill="var(--sun)" opacity=".75" d="M304 118h60l-23 2zm10 5h33l-13 2zm11 5h32l-22 2zm-17 4h41l-21 2zm13 5h45l-37 2zm-7 5h34l-13 2zm-3 7h45l-17 2zm15 7h37l-34 2z"/>
+          <path fill="var(--hill)" opacity=".48" d="M104 123h113l-51 2zm54 8h85l-76 2zm197-7h84l-43 2zm-6 10h99l-82 2zm-10 10h65l-33 2zm-204 0h91l-39 3z"/>
+          <g fill="var(--wood)">
+            <path d="M0 80Q67 87 129 111L153 114 170 120 200 124 128 127 152 138 0 167zm512 3-86 18-31 13-45 5 63 3-35 10 134 9Z"/>
+            <use href="#grove" transform="translate(140 120) scale(.58 .22)"/>
+            <use href="#grove" transform="translate(122 116) scale(.42 .27)"/>
+            <use href="#grove" transform="translate(386 120) scale(.48 .25)"/>
+            <use href="#grove" transform="translate(65 125) scale(1 .64)"/>
+            <use href="#grove" transform="translate(148 126) scale(-.67 .37)"/>
+            <use href="#grove" transform="translate(409 126) scale(.77 .48)"/>
+            <use href="#grove" transform="translate(487 129) scale(-.96 .76)"/>
+          </g>
+          <g fill="var(--pine)">
+            <path d="M0 109Q49 118 116 146L171 160 221 182H0zm512-3-47 21-26 4-39 18-48 14-48 19h208Z"/>
+            <use href="#grove" transform="translate(-4 146) scale(1.5 1.7)"/>
+            <use href="#fir" transform="translate(39 142) scale(1.62 1.85)"/>
+            <use href="#grove" transform="translate(130 156) scale(-1 .95)"/>
+            <use href="#grove" transform="translate(123 166) scale(.74 .57)"/>
+            <use href="#grove" transform="translate(198 178) scale(-.66 .36)"/>
+            <use href="#grove" transform="translate(371 170) scale(.72 .52)"/>
+            <use href="#grove" transform="translate(455 155) scale(-.88 .93)"/>
+            <use href="#grove" transform="translate(506 147) scale(-1.4 1.2)"/>
+            <use href="#fir" transform="translate(456 145) scale(1.4 1.18)"/>
+            <use href="#fir" transform="translate(509 137) scale(1.84 1.95)"/>
+          </g>
+          <rect width="512" height="176" filter="url(#grain)" opacity=".11" style="mix-blend-mode:soft-light"/>
+        </svg>
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="day" d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>
+            <g class="night">
+              <circle cx="12" cy="12" r="4.25"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div class="details">
+        <header>
+          <div class="monogram" aria-hidden="true">
+            <svg viewBox="0 0 72 44" fill="currentColor">
+              <path d="M2 4h6v17L24 4h7L15 21l17 19h-8L8 22v18H2z"/>
+              <ellipse cx="51" cy="22" rx="16" ry="16.5" fill="none" stroke="currentColor" stroke-width="5.8"/>
+            </svg>
+          </div>
+          <h1 id="name">Kehinde Moses Olorunda</h1>
+          <p class="role">Software Engineer</p>
+        </header>
+
+        <ul class="skills" aria-label="Technical skills">
+          <li>
+            <svg class="react" viewBox="-12 -12 24 24" fill="none" stroke="var(--react)" stroke-width="1.28" aria-hidden="true">
+              <circle r="1.65" fill="var(--react)"/>
+              <ellipse id="orbit" rx="11" ry="4.2"/>
+              <use href="#orbit" transform="rotate(60)"/>
+              <use href="#orbit" transform="rotate(120)"/>
+            </svg>
+            React
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="3" fill="var(--ts)"/>
+              <path fill="white" d="M4 11h9v2H9.7v8H7.3v-8H4zm10.2 7.1c1.8 1.5 5 1.6 5 .1 0-1.8-5-1.3-5-4.7 0-2.8 3.7-3.4 6.6-2.4v2.2c-1.6-1-4.2-1.1-4.2.1 0 1.6 5 1.2 5 4.6 0 3.1-3.8 3.9-7.4 2.6z"/>
+            </svg>
+            TypeScript
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" fill="none" aria-hidden="true">
+              <path d="M8 3Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M16 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3"/>
+            </svg>
+            REST APIs
+          </li>
+        </ul>
+
+        <div class="actions">
+          <button class="save" type="button">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="download" d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+              <path class="check" d="m4 12 5 5L20 6"/>
+            </svg>
+            <span aria-live="polite">Save contact</span>
+          </button>
+          <nav aria-label="Professional profiles">
+            <a href="https://github.com/MrKennYBrighT" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .4a11.9 11.9 0 0 0-3.76 23.2c.6.11.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.52.12-3.17 0 0 1.01-.33 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.29-1.56 3.29-1.23 3.29-1.23.66 1.65.25 2.86.12 3.17a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.83.58A11.9 11.9 0 0 0 12 .4Z"/>
+              </svg>
+              GitHub
+              <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+                <path id="external" d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/kehinde-olorunda-947b8618a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--linkedin)" aria-hidden="true">
+                <path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM5.3 3.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.5 9H7v11.5H3.5Zm5.8 0h3.4v1.6h.05c.48-.91 1.64-1.87 3.38-1.87 3.61 0 4.37 2.39 4.37 5.49v6.28h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.23 1.45-2.23 2.94v5.67H9.3Z"/>
+              </svg>
+              LinkedIn
+              <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const toggle = document.querySelector('.theme');
+    function updateToggle() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    updateToggle();
+    systemTheme.addEventListener('change', () => {
+      if (preference) return;
+      applyTheme();
+      updateToggle();
+    });
+    toggle.addEventListener('click', () => {
+      preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      updateToggle();
+      try {
+        localStorage.setItem(themeKey, preference);
+      } catch {
+        // Keep the selected theme for this page even when storage is unavailable.
+      }
+    });
+
+    // vCard 3.0 uses CRLF line endings and family, given, additional name order.
+    function createContact() {
+      const urls = Array.from(document.querySelectorAll('nav a'), link => 'URL:' + link.href);
+      const lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Olorunda;Kehinde;Moses;;',
+        'FN:' + document.querySelector('#name').textContent,
+        'TITLE:' + document.querySelector('.role').textContent,
+        ...urls,
+        'END:VCARD',
+        ''
+      ];
+      return new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+    }
+
+    const saveButton = document.querySelector('.save');
+    const saveLabel = saveButton.querySelector('span');
+    let feedbackTimer;
+    saveButton.addEventListener('click', () => {
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(createContact());
+      link.href = url;
+      link.download = 'Kehinde-Moses-Olorunda.vcf';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      // Let the browser start reading the file before releasing its URL.
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+      clearTimeout(feedbackTimer);
+      saveButton.classList.add('sent');
+      saveLabel.textContent = 'Download started';
+      feedbackTimer = setTimeout(() => {
+        saveButton.classList.remove('sent');
+        saveLabel.textContent = 'Save contact';
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
